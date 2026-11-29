@@ -23,7 +23,15 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, OUTPUT_NAME)
     shutil.copyfile(source, target)
-    print(target)
+
+    src_size = os.path.getsize(source)
+    dst_size = os.path.getsize(target)
+    if dst_size != src_size:
+        sys.exit(
+            "corrupt copy: %s is %d bytes, expected %d" % (target, dst_size, src_size)
+        )
+
+    print("%s (%d bytes)" % (target, dst_size))
 
 
 if __name__ == "__main__":
